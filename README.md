@@ -8,7 +8,7 @@ Consultas SQL dentro do TOTVS Protheus, com exportação para **Excel (.xlsx)** 
 
 ## Download
 
-- Patch: [download/exportsql_v1_5_1.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_5_1.ptm)
+- Patch: [download/exportsql_v1_6.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_6.ptm)
 - Instalação e uso: [LEIA-ME.txt](LEIA-ME.txt)
 
 Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo SmartClient webapp.
@@ -25,15 +25,21 @@ Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo Smar
 - Somente consultas: comandos de alteração são bloqueados.
 - Datas e números tipados pelo dicionário (SX3) e ajuste automático de nomes de tabela entre empresas.
 - Acesso com usuário e senha do Protheus, restrito ao grupo Administradores, com auditoria de cada execução.
-- Usuário, empresa, filial e opções da tela lembrados para cada servidor e ambiente (a senha nunca é gravada).
+- Usuário, empresa, filial e opções da tela lembrados para cada ambiente (a senha nunca é gravada).
 
 ## Como usar
 
-1. Faça backup do RPO e aplique o patch `exportsql_v1_5_1.ptm`.
+1. Faça backup do RPO e aplique o patch `exportsql_v1_6.ptm`.
 2. No SmartClient ou no webapp, informe o programa inicial `U_SPILR01`.
 3. Entre com empresa, filial e um usuário do grupo Administradores.
 
 Detalhes, segurança e limitações conhecidas no [LEIA-ME.txt](LEIA-ME.txt).
+
+## Novidades da v1.6
+
+- Histórico por ambiente: o combo de empresa/filial mostra também o usuário e só os itens do ambiente atual. Empresas com a mesma empresa e filial não se misturam mais.
+- Login e opções guardados pelo nome do ambiente, sem IP e porta: nos servidores em que a porta muda a cada conexão, eles não se perdem mais.
+- Os dados guardados nas versões anteriores passam para o novo formato no primeiro uso. Os itens antigos do combo saem da lista.
 
 ## Novidades da v1.5.1
 
