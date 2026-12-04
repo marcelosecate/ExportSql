@@ -8,14 +8,14 @@ Consultas SQL dentro do TOTVS Protheus, com exportação para **Excel (.xlsx)** 
 
 ## Download
 
-- Patch: [download/exportsql_v1_6.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_6.ptm)
+- Patch: [download/exportsql_v1_7.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_7.ptm)
 - Instalação e uso: [LEIA-ME.txt](LEIA-ME.txt)
 
 Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo SmartClient webapp.
 
 ## Recursos
 
-- Uma ou várias consultas (arquivo .sql ou query colada), um arquivo por consulta.
+- Uma ou várias consultas (arquivo .sql ou query colada), um arquivo por consulta; com várias, dá para escolher quais rodam.
 - Excel: .xlsx com a query documentada numa aba.
 - .sdb: o arquivo local do Protheus (o mesmo do APSDU), com tipos e tamanhos de cada campo, para filtrar registros por SQL numa base e importar em outra; um .txt ao lado guarda a query executada.
 - Visualização do resultado na tela, em grade, até 10.000 linhas.
@@ -26,14 +26,20 @@ Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo Smar
 - Datas e números tipados pelo dicionário (SX3) e ajuste automático de nomes de tabela entre empresas.
 - Acesso com usuário e senha do Protheus, restrito ao grupo Administradores, com auditoria de cada execução.
 - Usuário, empresa, filial e opções da tela lembrados para cada ambiente (a senha nunca é gravada).
+- Abre como programa inicial ou pelo menu do Protheus, com o login da sessão.
 
 ## Como usar
 
-1. Faça backup do RPO e aplique o patch `exportsql_v1_6.ptm`.
-2. No SmartClient ou no webapp, informe o programa inicial `U_SPILR01`.
+1. Faça backup do RPO e aplique o patch `exportsql_v1_7.ptm`.
+2. No SmartClient ou no webapp, informe o programa inicial `U_SPILR01`, ou cadastre `U_SPILR01` no menu do Protheus pelo Configurador (aberta pelo menu, usa o login da sessão).
 3. Entre com empresa, filial e um usuário do grupo Administradores.
 
 Detalhes, segurança e limitações conhecidas no [LEIA-ME.txt](LEIA-ME.txt).
+
+## Novidades da v1.7
+
+- A rotina pode ser aberta pelo menu do Protheus: usa a empresa, a filial e o usuário da sessão, sem pedir login, e ao fechar não desmonta o ambiente do menu. Continua restrita ao grupo Administradores.
+- Nova opção "Escolher a consulta ao executar": com várias consultas no arquivo ou na query colada, abre a lista para marcar quais rodam.
 
 ## Novidades da v1.6
 
