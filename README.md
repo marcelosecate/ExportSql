@@ -8,7 +8,7 @@ Consultas SQL dentro do TOTVS Protheus, com exportação para **Excel (.xlsx)** 
 
 ## Download
 
-- Patch: [download/exportsql_v1_7.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_7.ptm)
+- Patch: [download/exportsql_v1_8.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_8.ptm)
 - Instalação e uso: [LEIA-ME.txt](LEIA-ME.txt)
 
 Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo SmartClient webapp.
@@ -27,14 +27,20 @@ Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo Smar
 - Acesso com usuário e senha do Protheus, restrito ao grupo Administradores, com auditoria de cada execução.
 - Usuário, empresa, filial e opções da tela lembrados para cada ambiente (a senha nunca é gravada).
 - Abre como programa inicial ou pelo menu do Protheus, com o login da sessão.
+- Botão "Mais recente" para pegar o .sql alterado por último na pasta; a pasta de destino em branco recebe a pasta do .sql.
 
 ## Como usar
 
-1. Faça backup do RPO e aplique o patch `exportsql_v1_7.ptm`.
+1. Faça backup do RPO e aplique o patch `exportsql_v1_8.ptm`.
 2. No SmartClient ou no webapp, informe o programa inicial `U_SPILR01`, ou cadastre `U_SPILR01` no menu do Protheus pelo Configurador (aberta pelo menu, usa o login da sessão).
 3. Entre com empresa, filial e um usuário do grupo Administradores.
 
 Detalhes, segurança e limitações conhecidas no [LEIA-ME.txt](LEIA-ME.txt).
+
+## Novidades da v1.8
+
+- Botão "Mais recente": preenche o arquivo .sql com o alterado por último na pasta do arquivo atual.
+- Ao informar o arquivo .sql (digitado, Abrir..., Mais recente ou histórico), a pasta de destino em branco recebe a pasta do arquivo.
 
 ## Novidades da v1.7
 
