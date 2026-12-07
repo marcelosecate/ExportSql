@@ -8,7 +8,7 @@ Consultas SQL dentro do TOTVS Protheus, com exportação para **Excel (.xlsx)** 
 
 ## Download
 
-- Patch: [download/exportsql_v1_8.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_8.ptm)
+- Patch: [download/exportsql_v1_9.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_9.ptm)
 - Instalação e uso: [LEIA-ME.txt](LEIA-ME.txt)
 
 Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo SmartClient webapp.
@@ -18,7 +18,7 @@ Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo Smar
 - Uma ou várias consultas (arquivo .sql ou query colada), um arquivo por consulta; com várias, dá para escolher quais rodam.
 - Excel: .xlsx com a query documentada numa aba.
 - .sdb: o arquivo local do Protheus (o mesmo do APSDU), com tipos e tamanhos de cada campo, para filtrar registros por SQL numa base e importar em outra; um .txt ao lado guarda a query executada.
-- Visualização do resultado na tela, em grade, até 10.000 linhas.
+- Visualização do resultado na tela, em grade com as linhas numeradas, até 10.000 linhas.
 - Queries salvas com nome (salvar, renomear e excluir), para usar de novo.
 - Editor com cores no estilo do SQL Server Management Studio e botão Formatar.
 - Conversão de query para código AdvPL (String, BeginSql ou FWExecStatement) e o caminho inverso.
@@ -31,11 +31,15 @@ Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo Smar
 
 ## Como usar
 
-1. Faça backup do RPO e aplique o patch `exportsql_v1_8.ptm`.
+1. Faça backup do RPO e aplique o patch `exportsql_v1_9.ptm`.
 2. No SmartClient ou no webapp, informe o programa inicial `U_SPILR01`, ou cadastre `U_SPILR01` no menu do Protheus pelo Configurador (aberta pelo menu, usa o login da sessão).
 3. Entre com empresa, filial e um usuário do grupo Administradores.
 
 Detalhes, segurança e limitações conhecidas no [LEIA-ME.txt](LEIA-ME.txt).
+
+## Novidades da v1.9
+
+- Grade da tela (Visualizar e Auditoria) com a 1ª coluna "#" numerando as linhas, como no SQL Server Management Studio.
 
 ## Novidades da v1.8
 

@@ -1,4 +1,4 @@
-﻿ExportSql v1.8 - consultas SQL dentro do Protheus, com exportação para Excel ou .sdb
+﻿ExportSql v1.9 - consultas SQL dentro do Protheus, com exportação para Excel ou .sdb
 ==================================================================================
 
 Autor: Marcelo Spilares Secate
@@ -35,7 +35,7 @@ Recursos principais:
 
 2. CONTEÚDO DO PACOTE
 ---------------------
-- Patch exportsql_v1_8.ptm com os programas da rotina:
+- Patch exportsql_v1_9.ptm com os programas da rotina:
   SPILR01 (programa inicial), SPILT01 (tela) e SPILC01 a SPILC07 (classes,
   namespace spilsoft.expsql), mais o recurso de imagem spilsoft_expsql.png
   (logo nos créditos da tela). Gerado no Protheus 12.1.2510, AppServer build
@@ -50,7 +50,7 @@ criar.
 3. INSTALAÇÃO
 -------------
 1) Faça um backup do RPO do ambiente.
-2) Aplique o patch exportsql_v1_8.ptm no ambiente, pela ferramenta que você
+2) Aplique o patch exportsql_v1_9.ptm no ambiente, pela ferramenta que você
    já usa para isso (VS Code com a extensão TOTVS ou TOTVS Developer Studio).
 3) Confira se o patch foi aplicado: no SmartClient, rode U_SPILR01 como
    programa inicial (item 4) e veja se a tela abre.
@@ -173,7 +173,8 @@ Na estação do usuário:
   limites e é bem mais rápido.
 - Memo virtual (texto gravado na tabela SYP): a consulta traz só o código do
   memo, em qualquer formato. Para o texto, junte a SYP no próprio SQL.
-- Visualizar na tela mostra até 10.000 linhas.
+- Visualizar na tela mostra até 10.000 linhas. A 1ª coluna da grade (#)
+  numera as linhas; ela só existe na tela.
 - No webapp, depois de digitar na query colada, o primeiro clique num botão
   pode não ser executado; clique em outro campo antes, ou clique de novo.
 - No webapp, o combo Formato pode não aceitar o clique na opção da lista
@@ -182,6 +183,10 @@ Na estação do usuário:
 
 8. VERSÕES
 ----------
+v1.9 (dezembro/2026)
+- Grade da tela (Visualizar e Auditoria) com a 1ª coluna "#" numerando as
+  linhas, como no SQL Server Management Studio.
+
 v1.8 (dezembro/2026)
 - Botão "Mais recente": preenche o arquivo .sql com o alterado por último na
   pasta do arquivo atual.
