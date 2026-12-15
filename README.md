@@ -1,6 +1,6 @@
 # ExportSql
 
-Consultas SQL dentro do TOTVS Protheus, com exportação para **Excel (.xlsx)** ou **.sdb do Protheus** (SQLite, o mesmo formato do APSDU) e visualização na tela.
+Consultas SQL dentro do TOTVS Protheus, com exportação para **Excel (.xlsx)**, **.sdb do Protheus** (SQLite, o mesmo formato do APSDU) ou **CSV**, e visualização na tela.
 
 **Site:** https://marcelosecate.github.io/ExportSql/
 
@@ -8,7 +8,7 @@ Consultas SQL dentro do TOTVS Protheus, com exportação para **Excel (.xlsx)** 
 
 ## Download
 
-- Patch: [download/exportsql_v1_9.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_9.ptm)
+- Patch: [download/exportsql_v1_10.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_10.ptm)
 - Instalação e uso: [LEIA-ME.txt](LEIA-ME.txt)
 
 Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo SmartClient webapp.
@@ -18,7 +18,8 @@ Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo Smar
 - Uma ou várias consultas (arquivo .sql ou query colada), um arquivo por consulta; com várias, dá para escolher quais rodam.
 - Excel: .xlsx com a query documentada numa aba.
 - .sdb: o arquivo local do Protheus (o mesmo do APSDU), com tipos e tamanhos de cada campo, para filtrar registros por SQL numa base e importar em outra; um .txt ao lado guarda a query executada.
-- Visualização do resultado na tela, em grade com as linhas numeradas, até 10.000 linhas.
+- CSV: separador ponto e vírgula, vírgula decimal e UTF-8 (abre direto no Excel em português), sem limite de linhas; um .txt ao lado guarda a query executada.
+- Visualização do resultado na tela, em grade com as linhas numeradas, até 10.000 linhas, com os botões Copiar (texto alinhado em colunas) e Copiar p/ Excel.
 - Queries salvas com nome (salvar, renomear e excluir), para usar de novo.
 - Editor com cores no estilo do SQL Server Management Studio e botão Formatar.
 - Conversão de query para código AdvPL (String, BeginSql ou FWExecStatement) e o caminho inverso.
@@ -31,11 +32,16 @@ Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo Smar
 
 ## Como usar
 
-1. Faça backup do RPO e aplique o patch `exportsql_v1_9.ptm`.
+1. Faça backup do RPO e aplique o patch `exportsql_v1_10.ptm`.
 2. No SmartClient ou no webapp, informe o programa inicial `U_SPILR01`, ou cadastre `U_SPILR01` no menu do Protheus pelo Configurador (aberta pelo menu, usa o login da sessão).
 3. Entre com empresa, filial e um usuário do grupo Administradores.
 
 Detalhes, segurança e limitações conhecidas no [LEIA-ME.txt](LEIA-ME.txt).
+
+## Novidades da v1.10
+
+- Novo formato CSV (.csv): separador ponto e vírgula, vírgula decimal, UTF-8, sem limite de linhas, com a query num .txt ao lado.
+- Grade da tela (Visualizar e Auditoria) com os botões "Copiar" (texto alinhado em colunas, `COLUNA | COLUNA`) e "Copiar p/ Excel" (separado por tabulação).
 
 ## Novidades da v1.9
 

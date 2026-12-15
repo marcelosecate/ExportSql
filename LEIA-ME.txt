@@ -1,5 +1,5 @@
-﻿ExportSql v1.9 - consultas SQL dentro do Protheus, com exportação para Excel ou .sdb
-==================================================================================
+﻿ExportSql v1.10 - consultas SQL dentro do Protheus, com exportação para Excel, .sdb ou CSV
+=========================================================================================
 
 Autor: Marcelo Spilares Secate
 Contato: marcelo.spilares@gmail.com | WhatsApp (41) 9.9191-1341
@@ -12,7 +12,8 @@ Rotina para Protheus que executa consultas SQL (arquivo .sql ou query colada)
 e entrega o resultado em planilhas .xlsx (uma por consulta, com a query
 documentada numa aba), em arquivos .sdb do Protheus (SQLite, o mesmo formato
 do APSDU, para importar em outra base; um por consulta, com a query num .txt ao
-lado) ou numa grade na tela.
+lado), em arquivos .csv (um por consulta, com a query num .txt ao lado) ou numa
+grade na tela, de onde o resultado pode ser copiado.
 
 Recursos principais:
 - Somente consultas: comandos de alteração (INSERT, UPDATE, DELETE, DROP...)
@@ -31,11 +32,13 @@ Recursos principais:
 - Pode ser aberta como programa inicial ou pelo menu do Protheus (com o login
   da sessão).
 - Botão "Mais recente": pega o .sql alterado por último na pasta do arquivo.
+- Resultado da tela copiado como texto alinhado em colunas ou para colar no
+  Excel.
 
 
 2. CONTEÚDO DO PACOTE
 ---------------------
-- Patch exportsql_v1_9.ptm com os programas da rotina:
+- Patch exportsql_v1_10.ptm com os programas da rotina:
   SPILR01 (programa inicial), SPILT01 (tela) e SPILC01 a SPILC07 (classes,
   namespace spilsoft.expsql), mais o recurso de imagem spilsoft_expsql.png
   (logo nos créditos da tela). Gerado no Protheus 12.1.2510, AppServer build
@@ -50,7 +53,7 @@ criar.
 3. INSTALAÇÃO
 -------------
 1) Faça um backup do RPO do ambiente.
-2) Aplique o patch exportsql_v1_9.ptm no ambiente, pela ferramenta que você
+2) Aplique o patch exportsql_v1_10.ptm no ambiente, pela ferramenta que você
    já usa para isso (VS Code com a extensão TOTVS ou TOTVS Developer Studio).
 3) Confira se o patch foi aplicado: no SmartClient, rode U_SPILR01 como
    programa inicial (item 4) e veja se a tela abre.
@@ -79,7 +82,7 @@ Na tela:
    Conectar faz o login na hora; sem ele, o login é feito no Executar.
    Aberta pelo menu, essa seção só mostra a sessão (não há login).
 2) Em "Consultas", escolha o que executar ("Arquivo .sql" ou "Query colada"),
-   o Formato (Excel .xlsx ou SQLite Protheus .sdb) e, se quiser, marque
+   o Formato (Excel .xlsx, SQLite Protheus .sdb ou CSV .csv) e, se quiser, marque
    "Visualizar na tela", "Ajustar nomes de tabela ao falhar" ou "Escolher a
    consulta ao executar".
 3) Ainda em "Consultas", informe a pasta de destino (não é preciso com
@@ -104,10 +107,20 @@ só as marcadas rodam, na ordem do texto. Cancelar não executa nada. Com
 "Visualizar na tela", vai para a tela a primeira marcada.
 
 Nome dos arquivos gerados:
-  SIGLA_EMP_FIL_<origem>_Q<n>[_<título>]_<data>_<hora>.xlsx (ou .sdb e .txt)
+  SIGLA_EMP_FIL_<origem>_Q<n>[_<título>]_<data>_<hora>.xlsx (ou .sdb/.csv e .txt)
   Ex.: SX6_99_01_colado_Q1_20261004_125729.sdb
   A sigla vem da 1ª tabela da consulta no padrão Protheus (SB1990 -> SB1).
   Consulta sem tabela nesse padrão: o nome começa pela origem.
+
+Formato CSV (.csv):
+- Um arquivo .csv por consulta, no padrão do Excel em português: separador
+  ponto e vírgula, vírgula decimal (sem ponto de milhar), data dd/mm/aaaa,
+  UTF-8 com BOM e a 1ª linha com os nomes das colunas. Texto vai entre aspas
+  só quando tem ponto e vírgula, aspas ou quebra de linha.
+- Sem limite de linhas. Ao lado, um .txt com a query, como no .sdb.
+- Ao abrir o .csv, o Excel tira os zeros à esquerda de códigos (000123 vira
+  123): o arquivo está certo, é o Excel que converte. Para manter os zeros,
+  importe pelo Excel (Dados > De Texto/CSV) com a coluna como Texto.
 
 Formato SQLite Protheus (.sdb):
 - Um arquivo .sdb por consulta, no mesmo formato do APSDU ("SQLite (local)"):
@@ -169,12 +182,16 @@ Na estação do usuário:
   para o banco do seu ambiente.
 - Planilha: limite do Excel de 1.048.576 linhas por aba (a rotina abre novas
   abas) e de 32.767 caracteres por célula. Volumes muito grandes levam tempo
-  (a geração do .xlsx é a etapa mais lenta). O formato .sdb não tem esses
-  limites e é bem mais rápido.
+  (a geração do .xlsx é a etapa mais lenta). Os formatos .sdb e .csv não têm
+  esses limites e são bem mais rápidos.
 - Memo virtual (texto gravado na tabela SYP): a consulta traz só o código do
   memo, em qualquer formato. Para o texto, junte a SYP no próprio SQL.
 - Visualizar na tela mostra até 10.000 linhas. A 1ª coluna da grade (#)
-  numera as linhas; ela só existe na tela.
+  numera as linhas; ela só existe na tela e não entra na cópia.
+- Botões da grade: "Copiar" copia o resultado como texto alinhado em colunas
+  (COLUNA | COLUNA, com uma linha de traços), para colar em chat, e-mail ou
+  documento (no chat, use fonte fixa ou bloco de código); "Copiar p/ Excel"
+  copia separado por tabulação, para colar numa planilha.
 - No webapp, depois de digitar na query colada, o primeiro clique num botão
   pode não ser executado; clique em outro campo antes, ou clique de novo.
 - No webapp, o combo Formato pode não aceitar o clique na opção da lista
@@ -183,6 +200,12 @@ Na estação do usuário:
 
 8. VERSÕES
 ----------
+v1.10 (dezembro/2026)
+- Novo formato CSV (.csv): separador ponto e vírgula, vírgula decimal, UTF-8,
+  sem limite de linhas, com a query num .txt ao lado.
+- Grade da tela (Visualizar e Auditoria) com os botões "Copiar" (texto
+  alinhado em colunas) e "Copiar p/ Excel" (separado por tabulação).
+
 v1.9 (dezembro/2026)
 - Grade da tela (Visualizar e Auditoria) com a 1ª coluna "#" numerando as
   linhas, como no SQL Server Management Studio.
