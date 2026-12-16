@@ -8,7 +8,7 @@ Consultas SQL dentro do TOTVS Protheus, com exportação para **Excel (.xlsx)**,
 
 ## Download
 
-- Patch: [download/exportsql_v1_10.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_10.ptm)
+- Patch: [download/exportsql_v1_11.ptm](https://github.com/marcelosecate/ExportSql/raw/main/download/exportsql_v1_11.ptm)
 - Instalação e uso: [LEIA-ME.txt](LEIA-ME.txt)
 
 Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo SmartClient webapp.
@@ -24,6 +24,7 @@ Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo Smar
 - Editor com cores no estilo do SQL Server Management Studio e botão Formatar.
 - Conversão de query para código AdvPL (String, BeginSql ou FWExecStatement) e o caminho inverso.
 - Somente consultas: comandos de alteração são bloqueados.
+- Campos memo lidos inteiros pelo R_E_C_N_O_ da tabela (no .sdb, como campo memo); sem ele, aviso e sugestão de CAST por banco para copiar.
 - Datas e números tipados pelo dicionário (SX3) e ajuste automático de nomes de tabela entre empresas.
 - Acesso com usuário e senha do Protheus, restrito ao grupo Administradores, com auditoria de cada execução.
 - Usuário, empresa, filial e opções da tela lembrados para cada ambiente (a senha nunca é gravada).
@@ -32,11 +33,16 @@ Testado no Protheus 12.1.2510 (AppServer 7.00.240223P) com SQL Server, pelo Smar
 
 ## Como usar
 
-1. Faça backup do RPO e aplique o patch `exportsql_v1_10.ptm`.
+1. Faça backup do RPO e aplique o patch `exportsql_v1_11.ptm`.
 2. No SmartClient ou no webapp, informe o programa inicial `U_SPILR01`, ou cadastre `U_SPILR01` no menu do Protheus pelo Configurador (aberta pelo menu, usa o login da sessão).
 3. Entre com empresa, filial e um usuário do grupo Administradores.
 
 Detalhes, segurança e limitações conhecidas no [LEIA-ME.txt](LEIA-ME.txt).
+
+## Novidades da v1.11
+
+- Campos memo: o Protheus não devolve memo numa consulta SQL. Com o R_E_C_N_O_ da tabela no resultado (SELECT * de uma tabela, ou `Z06.R_E_C_N_O_ AS Z06_RECNO` em JOIN), a rotina lê cada memo inteiro pelo Protheus, em todos os formatos; no .sdb entra como campo memo.
+- Aviso dos campos memo que ficaram de fora e botão "Campos memo", com a linha do R_E_C_N_O_ e o CAST para SQL Server, Oracle ou PostgreSQL, para copiar e colar na query.
 
 ## Novidades da v1.10
 
